@@ -55,7 +55,7 @@ I configured Active Directory, verified Windows endpoint domain membership, depl
 
 *Wazuh dashboard showing two active Windows agents.*
 
-# 01 — Lab Setup
+## Lab Setup
 
 [Repository home](../README.md) | [Next: Attack simulation](02-attack-simulation.md)
 
@@ -134,7 +134,7 @@ The controlled assessment investigated email-based initial access, endpoint acce
 
 Endpoint access and local account modification were demonstrated. Some privilege escalation attempts failed, and successful compromise of the Domain Controller was not established. The security policy modification was attempted but its final effective state was not verified.
 
-# 02 — Attack Simulation
+## Attack Simulation
 
 [Repository home](../README.md) | [Previous: Lab setup](01-lab-setup.md) | [Next: SIEM analysis](03-siem-analysis.md)
 
@@ -230,7 +230,7 @@ I reviewed the endpoint vulnerability inventory and security dashboards for both
 
 The authentication-failure-filtered Windows Server view displayed four authentication failures. These dashboard observations do not establish that every alert was caused by the simulated attack or that successful logons did not occur outside the filtered view.
 
-# 03 — SIEM Analysis
+## SIEM Analysis
 
 [Repository home](../README.md) | [Previous: Attack simulation](02-attack-simulation.md) | [Next: Security recommendations](04-security-recommendations.md)
 

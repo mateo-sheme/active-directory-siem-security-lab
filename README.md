@@ -372,7 +372,7 @@ active-directory-siem-security-lab/
 │   └── 03-siem-monitoring/
 │       └── [3 technical screenshots]
 └── presentation/
-    └── cybersecurity-project-sanitized.pdf
+    └── cybersecurity-project.pdf
 ```
 
 The tree represents the intended complete repository layout. The Mermaid diagram above does not require the optional architecture PNG.

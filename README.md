@@ -55,11 +55,11 @@ I configured Active Directory, verified Windows endpoint domain membership, depl
 
 *Wazuh dashboard showing two active Windows agents.*
 
-## Lab Setup
+## 1.1 Lab Setup
 
 [Repository home](../README.md) | [Next: Attack simulation](02-attack-simulation.md)
 
-## Overview
+## 1.2 Overview
 
 I built a four-machine virtual lab to explore Windows identity infrastructure, endpoint security testing and centralized monitoring. The following configuration was documented in the project presentation (slides 3–7).
 
@@ -84,13 +84,13 @@ flowchart LR
 
 This is a logical topology, not a verified firewall or network isolation diagram.
 
-## 1. Kali Linux workstation
+## 1.3 Kali Linux workstation
 
 I prepared Kali Linux as the security testing machine. The screenshot shows the SSH service starting and its status reported as active. This confirms that SSH was running at the time of capture, not that remote access was restricted or hardened.
 
 ![Kali Linux SSH service](../screenshots/01-lab-setup/01-kali-linux-setup.png)
 
-## 2. Active Directory deployment
+## 1.4 Active Directory deployment
 
 I installed Active Directory Domain Services (AD DS) and associated administration tools on Windows Server through Server Manager. The screenshot shows installation in progress, including Group Policy Management and AD administration tools.
 
@@ -98,7 +98,7 @@ I installed Active Directory Domain Services (AD DS) and associated administrati
 
 The domain used in the lab was `lab.local`. The subsequent endpoint verification provides evidence of domain connectivity.
 
-## 3. Windows endpoint configuration
+## 1.5 Windows endpoint configuration
 
 I configured the Windows 11 workstation to communicate with the domain controller. A PowerShell domain membership query returned `lab.local`, and a ping to the domain resolved to the domain controller's private IP address and returned four successful replies.
 
@@ -106,7 +106,7 @@ I configured the Windows 11 workstation to communicate with the domain controlle
 
 This validates domain membership at the time of this capture and basic IP connectivity. It does not independently validate Kerberos, Group Policy application or every AD service.
 
-## 4. Wazuh deployment with Docker
+## 1.6 Wazuh deployment with Docker
 
 I deployed the Wazuh 4.14.5 single-node stack using Docker. The container listing shows three running components:
 
@@ -118,7 +118,7 @@ I deployed the Wazuh 4.14.5 single-node stack using Docker. The container listin
 
 The screenshot verifies running containers, but not production readiness, TLS hardening, retention policies or high availability.
 
-## 5. Endpoint monitoring agents
+## 1.7 Endpoint monitoring agents
 
 I installed Wazuh agents on WindowsServer and VictimPC. The dashboard shows two active agents and no disconnected or pending agents at the time of capture.
 
@@ -134,11 +134,11 @@ The controlled assessment investigated email-based initial access, endpoint acce
 
 Endpoint access and local account modification were demonstrated. Some privilege escalation attempts failed, and successful compromise of the Domain Controller was not established. The security policy modification was attempted but its final effective state was not verified.
 
-## Attack Simulation
+## 2.1 Attack Simulation
 
 [Repository home](../README.md) | [Previous: Lab setup](01-lab-setup.md) | [Next: SIEM analysis](03-siem-analysis.md)
 
-## Scope and methodology
+## 2.2 Scope and methodology
 
 This educational assessment explored how suspicious email attachments, endpoint privileges and weak identity controls can affect a Windows environment. Kali Linux and Metasploit were used for security testing; Wazuh provided defensive visibility. The following describes the evidence in slides 9–16 without distributing payloads, credentials or a reproducible compromise procedure.
 
@@ -147,7 +147,7 @@ This educational assessment explored how suspicious email attachments, endpoint 
 | ![Metasploit](../assets/logos/metasploit-logo.png) | ![Wazuh](../assets/logos/wazuh-logo.png) |
 | Metasploit | Wazuh |
 
-## 1. Email-based initial access scenario
+## 2.3 Email-based initial access scenario
 
 The presentation documents a suspicious attachment delivered through email, followed by a downloaded executable on the Windows endpoint. The exercise illustrates how a misleading filename can obscure the actual file type and why email delivery controls and endpoint protection matter.
 
@@ -157,13 +157,13 @@ The presentation documents a suspicious attachment delivered through email, foll
 
 The original email screenshot contains external service details and authentication secrets. Public evidence must be permanently sanitized. The presentation does not establish that the email infrastructure itself was isolated or that its owner authorized the test.
 
-## 2. Test artifact preparation
+## 2.4 Test artifact preparation
 
 The project used Metasploit to prepare a test executable for demonstrating remote endpoint access. The public evidence should show the relevant outcome while removing executable-generation commands and sensitive configuration details.
 
 ![Sanitized test artifact preparation evidence](../screenshots/02-attack-simulation/03-payload-configuration.png)
 
-## 3. Endpoint access
+## 2.5 Endpoint access
 
 A session was established on the Windows endpoint, and the captured system information identifies Windows 11 and a local administrative account context. This demonstrates endpoint access; it does not establish control of the domain controller.
 
@@ -171,25 +171,25 @@ A session was established on the Windows endpoint, and the captured system infor
 
 The system information in this capture reports `WORKGROUP`, whereas the lab setup capture reports `lab.local`. The exact sequence of domain membership changes is not documented, so these captures should not be treated as proof that the endpoint was domain-joined during every test.
 
-## 4. Privileged account modification
+## 2.6 Privileged account modification
 
 One capture shows successful elevation to SYSTEM and successful creation of a local account followed by modification of local administrative group membership. This demonstrates the impact of privileged endpoint access and motivates monitoring for account and group changes. The evidence does not establish domain administrator privileges.
 
 ![Sanitized local account modification evidence](../screenshots/02-attack-simulation/05-local-account-creation.png)
 
-## 5. Domain discovery
+## 2.7 Domain discovery
 
 A later capture shows discovery of the domain name, NetBIOS name and domain controller identity. An additional domain-user discovery operation appears in the screenshot, but its results are not visible. Domain discovery is therefore evidenced; successful enumeration of domain users is not confirmed.
 
 ![Sanitized domain discovery evidence](../screenshots/02-attack-simulation/06-domain-enumeration.png)
 
-## 6. Security policy modification attempt
+## 2.8 Security policy modification attempt
 
 The project attempted to modify a Windows security setting related to User Account Control (UAC). The screenshot includes command errors, and no post-change verification is shown. The result should be recorded as attempted, not as confirmed disabling of UAC or antivirus protection.
 
 ![Sanitized security policy modification attempt](../screenshots/02-attack-simulation/07-security-policy-attempt.png)
 
-## 7. Failed elevation and account modification
+## 2.9 Failed elevation and account modification
 
 A subsequent capture shows a failed privilege escalation attempt and access-denied errors during account creation. This contrasts with the earlier successful privileged operation and illustrates that results depend on the security context of the session.
 
@@ -230,15 +230,15 @@ I reviewed the endpoint vulnerability inventory and security dashboards for both
 
 The authentication-failure-filtered Windows Server view displayed four authentication failures. These dashboard observations do not establish that every alert was caused by the simulated attack or that successful logons did not occur outside the filtered view.
 
-## SIEM Analysis
+## 3.1 SIEM Analysis
 
 [Repository home](../README.md) | [Previous: Attack simulation](02-attack-simulation.md) | [Next: Security recommendations](04-security-recommendations.md)
 
-## Overview
+## 3.2 Overview
 
 I used the Wazuh dashboard to inspect vulnerability inventory and security alerts from VictimPC and WindowsServer. The evidence comes from slides 18–20 of the presentation. Dashboard observations are distinguished from confirmed detections of specific attack actions.
 
-## 1. Endpoint vulnerability inventory
+## 3.3 Endpoint vulnerability inventory
 
 The vulnerability detection inventory lists Windows 11 package findings, including medium- and high-severity vulnerabilities. This demonstrates visibility into endpoint vulnerability exposure and provides a starting point for patch prioritization.
 
@@ -246,7 +246,7 @@ The vulnerability detection inventory lists Windows 11 package findings, includi
 
 The original slide describes TCP connection logs, but the displayed interface is the vulnerability inventory. It does not establish detection of a particular TCP session or exploitation of any listed vulnerability.
 
-## 2. Windows endpoint alerts
+## 3.4 Windows endpoint alerts
 
 The threat hunting dashboard for VictimPC (agent 002) shows the following values in the captured view:
 
@@ -260,7 +260,7 @@ The threat hunting dashboard for VictimPC (agent 002) shows the following values
 
 Visible alert groups include Windows security, system, application, policy changes, account changes and authentication-related activity. These categories provide investigation leads, not proof that a particular event was caused by the simulation. The screenshot does not identify the high-severity alert's rule ID or raw event.
 
-## 3. Windows Server authentication monitoring
+## 3.5 Windows Server authentication monitoring
 
 The WindowsServer (agent 003) threat hunting view uses an authentication-failure filter and a last-24-hours time range.
 
@@ -275,7 +275,7 @@ The WindowsServer (agent 003) threat hunting view uses an authentication-failure
 
 This confirms four authentication-failure alerts in the displayed filtered view. The zero success count does not establish that no successful logons occurred on the server outside that filter. Raw event records are required to attribute the failures to the simulated endpoint activity.
 
-## 4. Proposed investigation workflow
+## 3.6 Proposed investigation workflow
 
 The following is a recommended extension, not an investigation already completed in the presentation:
 
